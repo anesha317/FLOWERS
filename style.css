@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Georgia&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #000000, #535353);
+  background-size: 100% 300%;
+  animation: gradientShift 10s ease-in-out infinite;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.site-header {
+  position: fixed;
+  top: 10px;
+  left: 20px;
+  font-size: 1.2rem;
+  z-index: 10;
+}
+
+.content-wrapper {
+  width: 60%;
+  padding-left: 10%;
+  margin-top: 80px;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1.2s ease-out;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.content-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  background: rgba(0,0,0,0.3);
+  max-width: 900px;
+  width: 100%;
+  transition: all 1s ease;
+}
+
+.photo-main {
+  width: 320px;
+  height: 220px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: all 1.2s ease-out;
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+section.visible .photo-main {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.text-center {
+  margin-top: 20px;
+  max-width: 700px;
+  text-align: left;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 1.2s ease-out;
+}
+
+section.visible .text-center {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.text-center h2 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.text-center p {
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.photo-caption {
+  opacity: 0;
+  transition: all 1.2s ease-out 0.3s;
+}
+
+section.visible .photo-caption {
+  opacity: 1;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .content-wrapper { width: 100%; padding-left: 0; }
+}
+
+@media (max-width: 768px) {
+  .photo-main { width: 80%; height: 180px; }
+  .text-center h2 { font-size: 1.6rem; }
+}
+/* Заголовок сайта */
+.site-header {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  z-index: 10;
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: all 1s ease;
+  font-family: Georgia, serif;
+}
+
+/* Анимация появления */
+.animated-header {
+  animation: headerAppear 2s forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes headerAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Подвинуть все фото-блоки с текстом ближе к центру */
+.content-center {
+  margin-left: auto;
+  margin-right: auto;
+  transform: translateX(0); /* можно корректировать, например translateX(-10px) или 10px */
+}
+/* Размытая белая фигура справа */
+.floating-right {
+  position: absolute;
+  top: 20%;
+  right: 5%;
+  width: 180px;
+  height: 180px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: floatRight 15s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes floatRight {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(40px) translateX(-20px); }
+  100% { transform: translateY(0) translateX(0); }
+ 
+}
+
